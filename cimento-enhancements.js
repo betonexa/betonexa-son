@@ -57,6 +57,9 @@
     const addFirma=(map,v)=>{if(v){const V=title(v),key=canonical(V);map.set(key,prettier(map.get(key),V))}};
     (a.data||[]).forEach(x=>addFirma(allFirma,x.firma));
     (b.data||[]).forEach(x=>{addFirma(allFirma,x.firma);addFirma(betonFirma,x.firma);addFirma(betonSite,x.santiye);addFirma(betonResponsible,x.sorumlu_kisi)});
+    // "Ev" eski sevkiyatlarda kalır, firma önerilerinde gösterilmez.
+    allFirma.delete(canonical('Ev'));
+    betonFirma.delete(canonical('Ev'));
     suggestions={firma:[...allFirma.values()].sort((a,b)=>a.localeCompare(b,'tr')),yer:uniqueSuggestionValues((a.data||[]).map(x=>x.teslim_yeri))};
     concreteSuggestions={firma:uniqueSuggestionValues([...betonFirma.values()]),santiye:uniqueSuggestionValues([...betonSite.values()]),sorumlu:uniqueSuggestionValues([...betonResponsible.values()])};
     fillLists();bindConcreteAutocomplete();patchAllDisplays();

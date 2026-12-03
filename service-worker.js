@@ -1,4 +1,4 @@
-const CACHE='betonexa-20261125-tomorrow-cement-plate';
+const CACHE='betonexa-20261203-company-suggestions-gromix';
 const ASSETS=[
   './',
   './index.html',
